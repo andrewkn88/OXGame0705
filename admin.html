@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OX Game - 강사</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="page wide">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">강사 화면</p>
+        <h1>OX Game 관리자</h1>
+        <p class="desc">방 생성, 문제 출제, 답변 마감, 정답 공개, 실시간 순위 확인</p>
+      </div>
+      <div class="badge">Admin</div>
+    </header>
+
+    <section id="loginBox" class="card">
+      <h2>강사 입장</h2>
+      <label>강사 비밀번호</label>
+      <input id="adminPasswordInput" type="password" placeholder="비밀번호 입력" />
+      <button id="adminLoginBtn" class="primary">강사 화면 열기</button>
+      <p class="hint">기본값은 firebase.js의 INSTRUCTOR_PASSWORD에서 변경합니다.</p>
+    </section>
+
+    <section id="adminBox" class="hidden">
+      <div class="grid two">
+        <section class="card">
+          <h2>1. 방 만들기</h2>
+          <label>방 코드</label>
+          <div class="row">
+            <input id="roomCodeInput" maxlength="10" placeholder="예: 1234" />
+            <button id="randomRoomBtn" class="ghost">랜덤</button>
+          </div>
+          <button id="createRoomBtn" class="primary">방 만들기 / 접속</button>
+          <p class="hint">학생 주소: <span id="studentUrl">-</span></p>
+          <p>현재 방: <strong id="currentRoom">없음</strong></p>
+        </section>
+
+        <section class="card">
+          <h2>2. 문제 출제</h2>
+          <label>문제</label>
+          <textarea id="questionInput" rows="4" placeholder="예: 대한민국의 수도는 서울이다."></textarea>
+          <div class="row">
+            <button id="answerO" class="choiceBtn">정답 O</button>
+            <button id="answerX" class="choiceBtn">정답 X</button>
+          </div>
+          <button id="openBtn" class="primary">문제 출제 / 답변 시작</button>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2>3. 게임 진행</h2>
+        <div class="row wrap">
+          <button id="closeBtn">답변 마감</button>
+          <button id="revealBtn">정답 공개 / 점수 반영</button>
+          <button id="nextBtn" class="ghost">다음 문제 준비</button>
+          <button id="resetScoresBtn" class="danger">점수 초기화</button>
+          <button id="clearRoomBtn" class="danger">방 삭제</button>
+        </div>
+        <p id="adminStatus" class="statusText">방을 먼저 만드세요.</p>
+      </section>
+
+      <div class="grid two">
+        <section class="card">
+          <h2>참가 학생 <span id="studentCount" class="pill">0명</span></h2>
+          <div id="studentList" class="list empty">아직 참가한 학생이 없습니다.</div>
+        </section>
+
+        <section class="card">
+          <h2>실시간 순위</h2>
+          <div id="rankingList" class="list empty">순위가 없습니다.</div>
+        </section>
+      </div>
+
+      <section class="card">
+        <h2>문제 일괄 입력</h2>
+        <p class="hint">형식: 문제내용,정답  / 예: 지구는 둥글다,O</p>
+        <textarea id="bulkInput" rows="6" placeholder="지구는 둥글다,O&#10;물은 100도에서 끓는다,O&#10;태양은 서쪽에서 뜬다,X"></textarea>
+        <div class="row wrap">
+          <button id="loadBulkBtn" class="ghost">문제 목록 불러오기</button>
+          <button id="useNextBulkBtn">목록에서 다음 문제 넣기</button>
+        </div>
+        <p id="bulkStatus" class="hint">불러온 문제: 0개</p>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="./admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OX Game - 학생</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">학생 화면</p>
+        <h1>OX Game</h1>
+        <p class="desc">방 코드와 닉네임을 입력하고 강사의 문제에 실시간으로 참여하세요.</p>
+      </div>
+      <div class="badge">Student</div>
+    </header>
+
+    <section id="joinBox" class="card">
+      <h2>게임 참가</h2>
+      <label>방 코드</label>
+      <input id="roomCodeInput" maxlength="10" placeholder="예: 1234" autocomplete="off" />
+      <label>닉네임</label>
+      <input id="nicknameInput" maxlength="16" placeholder="예: 민수" autocomplete="off" />
+      <button id="joinBtn" class="primary">참가하기</button>
+      <p class="hint">강사가 알려준 방 코드를 입력하세요.</p>
+    </section>
+
+    <section id="gameBox" class="card hidden">
+      <div class="topline">
+        <p id="studentInfo" class="muted"></p>
+        <button id="leaveBtn" class="ghost">나가기</button>
+      </div>
+
+      <div id="questionState" class="status waiting">대기 중</div>
+      <h2 id="questionText" class="question">문제를 기다리는 중...</h2>
+
+      <div class="ox-buttons">
+        <button id="btnO" class="ox o" disabled>O</button>
+        <button id="btnX" class="ox x" disabled>X</button>
+      </div>
+
+      <p id="statusText" class="statusText">강사가 문제를 출제하면 선택할 수 있습니다.</p>
+      <div class="scoreBox">
+        <span>내 점수</span>
+        <strong id="scoreText">0점</strong>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
