@@ -4,13 +4,13 @@
 // 3) Realtime Database를 만들고 databaseURL을 반드시 넣으세요.
 
 export const firebaseConfig = {
-  apiKey: "여기에_API_KEY",
-  authDomain: "여기에_AUTH_DOMAIN",
-  databaseURL: "여기에_DATABASE_URL",
-  projectId: "여기에_PROJECT_ID",
-  storageBucket: "여기에_STORAGE_BUCKET",
-  messagingSenderId: "여기에_MESSAGING_SENDER_ID",
-  appId: "여기에_APP_ID"
+  apiKey: "AIzaSyBT3eZCsyhvk1qp0b5lyEdxQJp31idys5A",
+  authDomain: "oxgame0705.firebaseapp.com",
+  databaseURL: "https://oxgame0705-default-rtdb.asia-southeast1.firebasedatabase.app",
+  projectId: "oxgame0705",
+  storageBucket: "oxgame0705.firebasestorage.app",
+  messagingSenderId: "559400716320",
+  appId: "1:559400716320:web:2e115d658e7f4d09399445"
 };
 
 // 강사 화면 진입용 비밀번호입니다.
